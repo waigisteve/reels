@@ -3,6 +3,7 @@ import time
 from reels_kb.core.config import get_settings
 from reels_kb.core.repository import Repository
 from reels_kb.services.pipeline import process_job
+from reels_kb.services.watch import scan_watch_dir
 
 
 def run_once(repo: Repository | None = None) -> bool:
@@ -11,7 +12,7 @@ def run_once(repo: Repository | None = None) -> bool:
     repo.init()
     job = repo.next_job()
     if job is None:
-        return False
+        return scan_watch_dir(repo, settings) > 0
     try:
         process_job(repo, settings, job)
         repo.complete_job(job["id"])

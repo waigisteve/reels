@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     worker_sleep_seconds: float = 5.0
     max_retries: int = 2
     enable_url_downloads: bool = True
+    enable_watch_scan: bool = True
+    watch_dir: Path = Field(default=Path("/mnt/d/reels"))
+    legacy_transcripts_dir: Path = Field(default=Path("/mnt/d/reels/transcripts"))
+    export_legacy_transcripts: bool = True
 
     @property
     def db_path(self) -> Path:
@@ -48,5 +52,7 @@ def get_settings() -> Settings:
         settings.failed_dir,
     ):
         directory.mkdir(parents=True, exist_ok=True)
+    if settings.export_legacy_transcripts:
+        settings.legacy_transcripts_dir.mkdir(parents=True, exist_ok=True)
     settings.db_path.parent.mkdir(parents=True, exist_ok=True)
     return settings

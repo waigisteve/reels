@@ -11,6 +11,8 @@ The `v2-product-platform` branch adds a separate implementation of the planned p
 - FastAPI service with local API and minimal operator UI
 - SQLite-backed metadata, jobs, transcript artifacts, chunks, reviews, and evaluations
 - Background worker for ingestion, transcription, and indexing
+- Legacy watch-folder scanning for `D:\reels`
+- Transcript export back to `D:\reels\transcripts`
 - URL ingestion through `yt-dlp`
 - Local file ingestion for recordings already on disk
 - Local-first Whisper transcription backend
@@ -38,6 +40,18 @@ source .venv/bin/activate
 python -m pip install -e ".[dev]"
 pytest -q
 reels-api
+```
+
+Compatibility with the original local workflow:
+
+```text
+D:\reels
+  -> worker scans /mnt/d/reels
+  -> source/job rows are created in SQLite
+  -> media is copied to managed raw storage
+  -> Whisper writes artifacts under data/artifacts/<source_id>/
+  -> artifacts are copied back to /mnt/d/reels/transcripts
+  -> transcript text is chunked and indexed for search
 ```
 
 ## Current State

@@ -5,6 +5,7 @@ from reels_kb.core.models import JobType, SourceKind, Status
 from reels_kb.core.repository import Repository
 from reels_kb.services.chunking import chunk_text
 from reels_kb.services.downloader import download_url
+from reels_kb.services.exporter import export_transcript_artifacts
 from reels_kb.services.files import copy_into_storage, sha256_file
 from reels_kb.services.transcription import WhisperTranscriber
 
@@ -41,6 +42,7 @@ def transcribe_source(repo: Repository, settings: Settings, source: dict) -> Non
     artifacts = transcriber.transcribe(source["id"], media_path)
     for artifact in artifacts:
         repo.add_artifact(source["id"], artifact.suffix.lstrip(".") or "unknown", artifact)
+    export_transcript_artifacts(settings, source, artifacts)
     repo.enqueue(source["id"], JobType.index)
 
 
