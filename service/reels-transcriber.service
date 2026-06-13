@@ -1,0 +1,15 @@
+[Unit]
+Description=Auto transcribe new reels using Whisper
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/waigisteve/reels
+ExecStart=/home/waigisteve/reels/scripts/watch_transcribe.sh
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/waigisteve/reels/logs/reels-transcriber-service.log
+StandardError=append:/home/waigisteve/reels/logs/reels-transcriber-service.log
+
+[Install]
+WantedBy=default.target

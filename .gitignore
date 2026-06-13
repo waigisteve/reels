@@ -1,0 +1,26 @@
+# Generated media and transcript corpus
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.mkv
+*.webm
+transcripts/
+
+# Local runtime data
+incoming/
+processed/
+logs/
+whisper-env/
+
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
