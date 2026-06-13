@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reels Knowledge Base</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Reels Knowledge Base</h1>
+        <p>Local ingestion, transcription, review, and retrieval</p>
+      </div>
+      <form class="search" action="/search" method="get">
+        <input name="q" placeholder="Search transcripts" aria-label="Search transcripts">
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Submit Source</h2>
+        <form class="stack" data-json-form action="/sources/url" method="post">
+          <label>
+            URL
+            <input name="url" placeholder="https://..." required>
+          </label>
+          <label>
+            Title
+            <input name="title" placeholder="Optional title">
+          </label>
+          <button type="submit">Add URL</button>
+        </form>
+        <form class="stack" data-json-form action="/sources/file" method="post">
+          <label>
+            Local file path
+            <input name="path" placeholder="/mnt/d/reels/example.avi" required>
+          </label>
+          <label>
+            Title
+            <input name="title" placeholder="Optional title">
+          </label>
+          <button type="submit">Add File</button>
+        </form>
+      </section>
+
+      <section class="panel wide">
+        <h2>Sources</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Kind</th>
+              <th>Status</th>
+              <th>Path / URL</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for source in sources %}
+              <tr>
+                <td>{{ source.id }}</td>
+                <td>{{ source.title or "Untitled" }}</td>
+                <td>{{ source.kind }}</td>
+                <td><span class="status">{{ source.status }}</span></td>
+                <td class="truncate">{{ source.local_path or source.uri }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="5" class="empty">No sources yet</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel wide">
+        <h2>Recent Jobs</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Source</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Attempts</th>
+              <th>Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for job in jobs %}
+              <tr>
+                <td>{{ job.id }}</td>
+                <td>{{ job.source_id }}</td>
+                <td>{{ job.type }}</td>
+                <td><span class="status">{{ job.status }}</span></td>
+                <td>{{ job.attempts }}/{{ job.max_attempts }}</td>
+                <td class="truncate">{{ job.error or "" }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="6" class="empty">No jobs yet</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

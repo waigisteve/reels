@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    command: reels-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - /mnt/d/reels:/mnt/d/reels
+
+  worker:
+    build: .
+    command: reels-worker
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - /mnt/d/reels:/mnt/d/reels

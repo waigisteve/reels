@@ -1,0 +1,34 @@
+[project]
+name = "reels-kb"
+version = "0.2.0"
+description = "Local-first reels ingestion, transcription, and RAG-ready knowledge base."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111,<0.116",
+    "jinja2>=3.1,<4",
+    "pydantic-settings>=2.3,<3",
+    "python-multipart>=0.0.9,<1",
+    "uvicorn[standard]>=0.30,<1",
+    "yt-dlp>=2024.8.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27,<0.28",
+    "pytest>=8,<9",
+]
+
+[project.scripts]
+reels-api = "reels_kb.main:run_api"
+reels-worker = "reels_kb.worker:run_worker"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["app"]

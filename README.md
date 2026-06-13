@@ -4,6 +4,42 @@ This repository packages the current local workflow used to capture reels or sho
 
 The current implementation is a local workstation automation flow. It is useful now, but it is not yet a production service.
 
+## V2 Product Platform Branch
+
+The `v2-product-platform` branch adds a separate implementation of the planned product-ready base:
+
+- FastAPI service with local API and minimal operator UI
+- SQLite-backed metadata, jobs, transcript artifacts, chunks, reviews, and evaluations
+- Background worker for ingestion, transcription, and indexing
+- URL ingestion through `yt-dlp`
+- Local file ingestion for recordings already on disk
+- Local-first Whisper transcription backend
+- SQLite full-text transcript search
+- Docker Compose packaging for API and worker containers
+
+Start locally:
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+Then open:
+
+```text
+http://localhost:8000
+```
+
+For local Python development:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+pytest -q
+reels-api
+```
+
 ## Current State
 
 The implementation verified on June 13, 2026 includes:
